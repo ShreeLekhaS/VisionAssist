@@ -1,6 +1,7 @@
 # VisionAssist
 
 **VisionAssist** is a modular computer vision prototype designed to provide accessible environmental information for visually impaired people. Instead of relying solely on on-screen visuals, it processes live camera input using Python, OpenCV, and YOLO-based models to support static object detection, dynamic object tracking, optical character recognition (OCR), currency recognition, and queued voice feedback.
+<img width="1344" height="756" alt="draw" src="https://github.com/user-attachments/assets/c33073bc-c831-4236-814a-0d50d6674348" />
 
 ## Key Features
 
