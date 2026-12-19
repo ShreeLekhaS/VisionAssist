@@ -120,11 +120,6 @@ VisionAssist is an assistive technology prototype and is not a replacement for a
 
 **Safety Disclaimer:** VisionAssist does not guarantee obstacle avoidance or safe navigation in every environment. Users should continue to rely on established mobility aids and appropriate safety practices.
 
-## References
-
-1. **Object Modeling Technique (OMT):** [Wikipedia – Object-Modeling Technique](https://en.wikipedia.org/wiki/Object-modeling_technique)
-2. **Literature Reference:** K. F. Victor and I. Z. Michael, "Intelligent Data Analysis and Machine Learning: Are They Really Equivalent Concepts?", *2017 Second Russia and Pacific Conference on Computer Technology and Applications (RPC)*, 2017, pp. 59–63.
-
 ## Future Enhancements
 
 - Improve object detection and tracking accuracy.
