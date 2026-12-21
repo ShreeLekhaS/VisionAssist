@@ -1,134 +1,279 @@
-# VisionAssist
+# VisionAssist: Context-Aware Static and Dynamic Object Understanding for Visually Impaired People
 
-**VisionAssist** is a modular computer vision prototype designed to provide accessible environmental information for visually impaired people. Instead of relying solely on on-screen visuals, it processes live camera input using Python, OpenCV, and YOLO-based models to support static object detection, dynamic object tracking, optical character recognition (OCR), currency recognition, and queued voice feedback.
-<img width="1344" height="756" alt="draw" src="https://github.com/user-attachments/assets/c33073bc-c831-4236-814a-0d50d6674348" />
+An AI-powered visual assistance system designed to help visually impaired people understand their surroundings through real-time object detection, object tracking, text recognition, contextual information and voice feedback.
 
-## Key Features
+## 📌 Project Overview
 
-- **Static & Dynamic Object Understanding:** Detects supported objects and tracks their IDs and positions across video frames. Provides spatial cues such as `on your left`, `ahead`, and `on your right`, with announcement cooldowns to avoid repetitive voice feedback.
-- **Text Recognition (OCR):** Extracts printed text from preprocessed grayscale camera frames using EasyOCR when triggered.
-- **Currency Recognition:** Provides a modular custom YOLO detection interface for recognizing supported currency denominations when trained model weights are available.
-- **Non-Blocking Voice Feedback:** Uses a background thread and queue with `pyttsx3` to deliver speech output without interrupting video capture.
-- **Modular Architecture:** Separates camera handling, object detection, tracking, OCR, currency recognition, and speech synthesis for independent testing and future upgrades.
+Visually impaired people often face challenges in identifying nearby objects, understanding their surroundings, reading visible text and recognizing everyday items independently.
 
-## Project Structure
+**VisionAssist** aims to address these challenges using computer vision and deep learning techniques. The system captures real-time video through a webcam, identifies objects, tracks their movement, estimates their relative proximity and provides meaningful audio feedback.
+
+It also includes text recognition using OCR and an experimental Indian currency recognition module.
+
+## 🎯 Objectives
+
+- Identify objects in the surrounding environment in real time.
+- Understand static and dynamic objects using object detection and tracking.
+- Provide contextual information about object position, movement and approximate proximity.
+- Recognize visible text using Optical Character Recognition (OCR).
+- Convert detected information into voice feedback.
+- Recognize supported Indian banknote denominations.
+
+## ✨ Key Features
+
+### 1. Static Object Detection
+- Uses YOLO11n for real-time object detection.
+- Identifies objects present in the camera frame.
+- Displays bounding boxes and object labels.
+
+### 2. Dynamic Object Tracking
+- Uses YOLO tracking with ByteTrack.
+- Maintains object tracking IDs across video frames.
+- Estimates horizontal movement direction, such as moving left or right.
+
+### 3. Context-Aware Understanding
+- Generates contextual descriptions based on detected objects.
+- Estimates approximate proximity using bounding-box height.
+- Provides information such as very near, near and far away.
+- Uses object position to provide contextual voice feedback.
+
+### 4. Text Recognition
+- Uses EasyOCR to recognize visible English text.
+- Applies image preprocessing to improve text recognition.
+- Filters low-confidence and repeated text.
+- Announces recognized text through voice output.
+
+### 5. Indian Currency Recognition
+- Uses a trained YOLO11n classification model.
+- Supports six Indian banknote denominations:
+  - ₹10
+  - ₹20
+  - ₹50
+  - ₹100
+  - ₹200
+  - ₹500
+- Uses a center-region camera capture approach.
+- Provides the predicted denomination through voice feedback.
+
+### 6. Voice Assistance
+- Uses pyttsx3 for text-to-speech conversion.
+- Announces detected objects, contextual information, recognized text and currency predictions.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| YOLO11n | Object detection |
+| ByteTrack | Object tracking |
+| OpenCV | Camera access and image processing |
+| EasyOCR | Text recognition |
+| PyTorch | Deep learning framework |
+| Ultralytics | YOLO model implementation |
+| NumPy | Numerical and image operations |
+| pyttsx3 | Voice assistance |
+
+## 🏗️ System Architecture
+
+```text
+             Webcam Input
+                  |
+                  v
+          Image Acquisition
+                  |
+                  v
+          Frame Processing
+                  |
+          +-------+-------+
+          |               |
+          v               v
+    YOLO Detection      EasyOCR
+          |               |
+          v               v
+    Object Tracking   Text Recognition
+          |               |
+          v               |
+   Context Generation     |
+          |               |
+          +-------+-------+
+                  |
+                  v
+             Voice Output
+                  |
+                  v
+          User Assistance
+```
+
+**Additional module:**
+
+```text
+         Webcam Frame
+               |
+               v
+       Center Region Crop
+               |
+               v
+     Currency Classification
+               |
+               v
+      Denomination Prediction
+               |
+               v
+          Voice Output
+```
+
+## 📂 Project Structure
 
 ```text
 VisionAssist/
 │
 ├── main.py
-├── requirements.txt
+├── camera.py
+├── context.py
+├── ocr.py
+├── tracking.py
+├── voice.py
+├── currency.py
+├── camera_currency_test.py
 │
-└── modules/
-    ├── __init__.py
-    ├── camera.py              # OpenCV camera stream and cleanup
-    ├── detector.py            # Static YOLO object detection
-    ├── tracker.py             # Dynamic object tracking and spatial cues
-    ├── ocr_reader.py          # EasyOCR text extraction
-    ├── currency_recognizer.py # Optional custom YOLO currency recognition
-    └── voice_feedback.py      # Queued text-to-speech worker
+├── models/
+│   └── yolo11n.pt
+│
+├── currency_dataset/
+│
+├── currency_cls_dataset/
+│
+├── runs/
+│   └── classify/
+│       └── runs/
+│           └── currency/
+│               └── yolo11n_cls_test/
+│                   └── weights/
+│                       └── best.pt
+│
+├── requirements.txt
+└── README.md
 ```
 
-## Technologies Used
+*Note: The folder structure may vary depending on where model weights and datasets are stored.*
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| OpenCV | Camera input and image processing |
-| YOLO | Object detection and tracking |
-| EasyOCR | Text recognition |
-| PyTorch | Deep learning model support |
-| pyttsx3 | Text-to-speech conversion |
-| Threading & Queue | Non-blocking voice feedback |
+## ⚙️ Installation and Setup
 
-## Installation
+### Prerequisites
 
-### 1. Clone the Repository
+- Python 3.11
+- Webcam
+- Windows, Linux or macOS
+- Internet connection for initial package installation
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/dhanamoni/VisionAssist-Context-Aware-Static-and-Dynamic-Object-Understanding-for-Visually-Impaired-People.git
 ```
 
-### 2. Navigate to the Project Directory
+### Step 2: Navigate to the Project
 
 ```bash
-cd VisionAssist
+cd VisionAssist-Context-Aware-Static-and-Dynamic-Object-Understanding-for-Visually-Impaired-People
 ```
 
-### 3. Install Dependencies
+### Step 3: Create a Virtual Environment
 
 ```bash
-pip install -r requirements.txt
+python -m venv .venv
 ```
 
-### 4. Optional Currency Model Setup
+Activate it on Windows PowerShell:
 
-To enable currency recognition, place the custom trained YOLO model weights at:
-
-```text
-models/currency_best.pt
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
-Currency recognition is optional and requires the corresponding trained model weights.
+### Step 4: Install Dependencies
 
-## Usage
+```bash
+pip install ultralytics opencv-python easyocr numpy pyttsx3
+```
 
-Run the application using:
+Install a compatible PyTorch build if it is not installed automatically.
+
+### Step 5: Add the Required Model Weights
+
+Ensure the following trained model files are available at their expected paths:
+
+- `models/yolo11n.pt`
+- `runs/classify/runs/currency/yolo11n_cls_test/weights/best.pt`
+
+The currency classification weights may need to be obtained separately if they are not included in the repository.
+
+### Step 6: Run VisionAssist
 
 ```bash
 python main.py
 ```
 
-### Keyboard Controls
+For the separate webcam currency recognition test:
+
+```bash
+python camera_currency_test.py
+```
+
+## 🎮 Controls
 
 | Key | Function |
 |---|---|
-| `r` | Capture the current frame, perform OCR, and speak the detected text. |
-| `c` | Run currency recognition on the current frame and announce the result. |
-| `q` | Stop speech output, release the camera, and exit the application. |
+| C | Recognize currency in the center camera region (currency test or integrated version) |
+| Q | Exit the camera application |
 
-**Note:** On the first run, public model weights (such as `yolov8n.pt`) and EasyOCR language files may download automatically if they are not already available locally.
+## 📊 Currency Classification Results
 
-## Evaluation Summary
+The trained currency classification model was evaluated on a validation dataset containing 360 images across six denominations.
 
-The following prototype metrics represent the reported evaluation results.
-
-| Metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
-| Accuracy | 90% |
-| Precision | 93% |
-| Recall | 92% |
+| Top-1 Accuracy | 99.17% |
+| Top-5 Accuracy | 100% |
 
-### Key Inferences
+These results represent performance on the prepared validation dataset. Real-world performance may vary depending on lighting, image quality, banknote orientation and background.
 
-- Supports real-time object detection and tracking.
-- Provides spatial information about detected objects.
-- Extracts printed text through OCR.
-- Delivers voice feedback using a non-blocking speech queue.
-- Uses a modular design that supports independent component improvements.
+## 🔬 Applications
 
-*Note: These are reported prototype metrics. Their reliability depends on the evaluation dataset, test conditions, and measurement methodology.*
+- Assistive technology for visually impaired people.
+- Real-time environmental awareness.
+- Object identification and tracking.
+- Reading printed text and labels.
+- Recognition of supported Indian currency denominations.
+- Voice-based interaction with surroundings.
 
-## Limitations & Safety Note
+## 🚀 Future Enhancements
 
-VisionAssist is an assistive technology prototype and is not a replacement for a white cane, guide dog, or other established mobility aids.
+- Improve contextual understanding using advanced vision-language models.
+- Integrate obstacle detection and more reliable distance measurement.
+- Improve recognition under different lighting and camera conditions.
+- Add support for more Indian currency denominations and other currencies.
+- Develop a lightweight mobile application.
+- Explore wearable camera integration, such as smart glasses.
+- Improve voice interaction with multilingual support.
+- Add more robust banknote localization and recognition in complex scenes.
 
-- Detection performance depends on lighting conditions, camera quality, object orientation, and model reliability.
-- OCR accuracy may vary depending on text size, clarity, font, and image quality.
-- Currency recognition requires custom-trained model weights.
-- The system may produce false detections or fail to recognize certain objects.
-- Spatial cues are estimates and should not be treated as guaranteed navigation instructions.
+## ⚠️ Limitations
 
-**Safety Disclaimer:** VisionAssist does not guarantee obstacle avoidance or safe navigation in every environment. Users should continue to rely on established mobility aids and appropriate safety practices.
+- Object distance is currently estimated using bounding-box size and is not an actual physical distance measurement.
+- Object movement direction is estimated from horizontal changes in tracked object positions.
+- Currency classification works on a cropped camera region and does not independently locate banknotes in a complete scene.
+- Currency predictions are not a banknote authenticity or counterfeit detection system.
+- Performance depends on camera quality, lighting, processing power and model accuracy.
 
-## Future Enhancements
+## 👩‍💻 Project Information
 
-- Improve object detection and tracking accuracy.
-- Extend support for additional currency denominations.
-- Enhance OCR performance under different lighting conditions.
-- Integrate more advanced contextual scene understanding.
-- Optimize real-time processing for resource-constrained devices.
+**Project Name:** VisionAssist: Context-Aware Static and Dynamic Object Understanding for Visually Impaired People
 
----
+**Domain:** Artificial Intelligence and Machine Learning
 
-**VisionAssist – Making environmental awareness more accessible through computer vision and voice assistance.**
+**Technologies:** Python, YOLO11n, OpenCV, EasyOCR, PyTorch and Computer Vision.
+
+**GitHub Repository:** [VisionAssist](https://github.com/dhanamoni/VisionAssist-Context-Aware-Static-and-Dynamic-Object-Understanding-for-Visually-Impaired-People)
+
+
+**VisionAssist – Making the Surrounding World More Understandable Through AI.**
