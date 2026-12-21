@@ -169,7 +169,7 @@ VisionAssist/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/dhanamoni/VisionAssist-Context-Aware-Static-and-Dynamic-Object-Understanding-for-Visually-Impaired-People.git
+git clone https://github.com/ShreeLekhaS/VisionAssist.git
 ```
 
 ### Step 2: Navigate to the Project
